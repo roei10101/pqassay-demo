@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/roei10101/pqassay/main/schema/pqassay.schema.json
+version: 0
+server:
+  dockerfile: server/Dockerfile
+  context: server
+  port: 8443
