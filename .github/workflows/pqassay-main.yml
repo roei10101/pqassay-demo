@@ -1,0 +1,27 @@
+name: pqassay (main)
+# Checks the default branch after every push and on demand, and keeps a
+# signed evidence pack of the result as the artifact "pqassay-evidence".
+# Separate from pqassay.yml, which gates pull requests with
+# pull_request_target, so that only this workflow can sign.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pqassay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write        # signing certificate for this run
+      attestations: write    # stores the attestation
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: roei10101/pqassay@v0
+        with:
+          evidence: "true"
+          sign: "true"
