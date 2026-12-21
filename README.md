@@ -26,6 +26,11 @@ and 21, and BoringSSL.
   server.
 - [`.github/workflows/pqassay.yml`](.github/workflows/pqassay.yml): the
   workflow that runs pqassay on every pull request.
+- [`.github/workflows/pqassay-main.yml`](.github/workflows/pqassay-main.yml):
+  checks `main` after every push and keeps a signed evidence pack of the
+  result (artifact `pqassay-evidence`). `main` is the server before the
+  migration, so this run fails on purpose: its evidence pack records that
+  the migration has not landed yet.
 
 ## Use it in your repository
 
